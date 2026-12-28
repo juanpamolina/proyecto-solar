@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  const STORAGE_CASES_KEY = 'ps_uap_cases_v1';
-  const STORAGE_VOTES_KEY = 'ps_uap_votes_v1';
+  const STORAGE_CASES_KEY = 'ps_uap_cases_v2';
+  const STORAGE_VOTES_KEY = 'ps_uap_votes_v2';
 
   const HYPOTHESES = [
     { id: 'uap', label: 'Origen no humano / UAP' },
@@ -17,65 +17,7 @@
     { id: 'conventional', label: 'Satélite / Dron / Confusión' },
   ];
 
-  const SEED_CASES = [
-    {
-      id: 'PS-001',
-      title: 'Luces estacionarias sobre el Altiplano Cundiboyacense',
-      location: 'Villa de Leyva, Boyacá',
-      date: '2026-11-18',
-      lat: 5.6365,
-      lng: -73.5241,
-      answers: {
-        shape: 'Formación de luces',
-        motion: 'Estático / flotando',
-        sound: 'Silencio total',
-        timeOfDay: 'Noche despejada',
-        duration: 'Más de 2 min',
-      },
-      classification: 'ALTA ANOMALÍA',
-      notes: 'Tres luces blancas en triángulo mantuvieron posición fija durante 4 minutos sin parpadeo aeronáutico y luego ascendieron verticalmente en silencio.',
-      photo: '',
-      votes: { uap: 14, tech: 5, natural: 2, conventional: 3 },
-    },
-    {
-      id: 'PS-002',
-      title: 'Esfera metálica silenciosa cruzando el valle',
-      location: 'Medellín, Antioquia',
-      date: '2026-12-03',
-      lat: 6.2442,
-      lng: -75.5812,
-      answers: {
-        shape: 'Objeto metálico',
-        motion: 'Giros bruscos o aceleración',
-        sound: 'Silencio total',
-        timeOfDay: 'Pleno día',
-        duration: '10 seg – 2 min',
-      },
-      classification: 'ALTA ANOMALÍA',
-      notes: 'Objeto esférico plateado sin alas ni estela visible. Cambió de dirección casi en ángulo recto sobre la ladera occidental antes de perderse en las nubes.',
-      photo: '',
-      votes: { uap: 9, tech: 7, natural: 1, conventional: 4 },
-    },
-    {
-      id: 'PS-003',
-      title: 'Destello verdoso y objeto en descenso sobre la sierra',
-      location: 'Santa Marta, Magdalena',
-      date: '2026-12-15',
-      lat: 11.2408,
-      lng: -74.199,
-      answers: {
-        shape: 'Esfera luminosa',
-        motion: 'Desapareció de golpe',
-        sound: 'No determinable',
-        timeOfDay: 'Atardecer / Amanecer',
-        duration: 'Menos de 10 seg',
-      },
-      classification: 'ANOMALÍA MODERADA',
-      notes: 'Luz intensa de tono blanco-verdoso observada hacia las estribaciones de la Sierra Nevada; se detuvo un instante y se apagó abruptamente.',
-      photo: '',
-      votes: { uap: 6, tech: 3, natural: 8, conventional: 2 },
-    },
-  ];
+  const SEED_CASES = [];
 
   let cases = loadCases();
   let userVotes = loadVotes();
@@ -299,6 +241,25 @@
     if (!list) return;
 
     list.replaceChildren();
+
+    if (!cases.length) {
+      const empty = el('div', 'case-card');
+      empty.append(
+        el('span', 'mono-label accent-cyan', 'BITÁCORA ABIERTA // 0 REGISTROS'),
+        el('h3', 'standby-heading', 'Aún no hay avistamientos registrados'),
+        el(
+          'p',
+          'case-notes',
+          'Esta bitácora está reservada para casos reales. Registra el primer avistamiento con su ubicación en el mapa para abrir la votación de hipótesis.'
+        )
+      );
+      const btn = el('button', 'text-cmd accent-yellow', '+ Reportar primer caso →');
+      btn.type = 'button';
+      btn.addEventListener('click', () => switchCasesTab('report'));
+      empty.appendChild(btn);
+      list.appendChild(empty);
+      return;
+    }
 
     cases.forEach((item) => {
       const card = el('article', `case-card${item.id === selectedCaseId ? ' is-selected' : ''}`);

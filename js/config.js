@@ -20,11 +20,6 @@ window.PROYECTO_SOLAR_CONFIG = {
     maxItems: 6,
   },
 
-  social: {
-    // Reemplaza con el enlace exacto de tu cuenta de Instagram cuando lo desees
-    instagramUrl: 'https://www.instagram.com/proyectosolar',
-  },
-
   newsletter: {
     // Opcional: pega aquí tu endpoint de Formspree, Beehiiv, Mailchimp o Brevo
     // Ejemplo: 'https://formspree.io/f/tu-id'

@@ -170,14 +170,7 @@
       switchView(initialHash);
     }
 
-    // Aplicar enlaces sociales y aportes configurables
-    if (cfg.social?.instagramUrl) {
-      const aIg = document.getElementById('archive-instagram');
-      const oIg = document.getElementById('overlay-instagram');
-      if (aIg) aIg.href = cfg.social.instagramUrl;
-      if (oIg) oIg.href = cfg.social.instagramUrl;
-    }
-
+    // Aplicar enlaces de aportes configurables
     if (Array.isArray(cfg.supportLinks) && cfg.supportLinks.length) {
       const stack = document.getElementById('support-links');
       if (stack) {
