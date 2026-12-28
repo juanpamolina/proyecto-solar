@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROYECTO SOLAR — Archivo, Señal y Artículos</title>
+  <meta name="description" content="Proyecto Solar: investigación, transmisiones en YouTube (@TheSolarP) y artículos en Medium (@proyectosolar).">
+  <link rel="canonical" href="https://www.proyectosolar.com.co/">
+
+  <!-- Open Graph / Redes -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.proyectosolar.com.co/">
+  <meta property="og:site_name" content="Proyecto Solar">
+  <meta property="og:title" content="PROYECTO SOLAR — Archivo, Señal y Artículos">
+  <meta property="og:description" content="Transmisiones de @TheSolarP y expedientes escritos en Medium.">
+  <meta property="og:image" content="https://www.proyectosolar.com.co/img/proyectosolar.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#050607">
+
+  <link rel="icon" type="image/png" href="img/proyectosolar.png">
+  <link rel="apple-touch-icon" href="img/proyectosolar.png">
+
+  <!-- Tipografía sans-serif moderna + microfilm monospace -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Space+Grotesk:wght@300;400;500;600&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+
+  <!-- Leaflet para mapa oscuro interactivo de avistamientos -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-active-view="senal">
+  <a class="skip-link" href="#stage">Saltar al contenido</a>
+
+  <!-- Capas atmosféricas: collage Background-01.jpg + haz de luz interactivo + grano analógico -->
+  <div class="bg-collage" aria-hidden="true"></div>
+  <div class="bg-spotlight" id="bg-spotlight" aria-hidden="true"></div>
+  <div class="bg-grain" aria-hidden="true"></div>
+
+  <!-- Marco superior minimalista (sin barra tradicional) -->
+  <header class="chrome-top">
+    <button type="button" class="chrome-brand" data-view-target="senal" aria-label="Ir a inicio Proyecto Solar">
+      <img src="img/proyectosolar.png" alt="" width="28" height="28">
+      <span class="mono-label">SOLAR // CO</span>
+    </button>
+
+    <div class="chrome-coords mono-label" aria-hidden="true">
+      <span class="pulse-dot"></span>
+      <span>WWW.PROYECTOSOLAR.COM.CO</span>
+    </div>
+
+    <div class="chrome-controls">
+      <button type="button" class="index-trigger" id="index-trigger" aria-expanded="false" aria-controls="index-overlay">
+        <span class="mono-label">ÍNDICE</span>
+        <kbd class="key-hint" aria-hidden="true">/</kbd>
+      </button>
+    </div>
+  </header>
+
+  <!-- Rieles marginales laterales (navegación periférica) -->
+  <aside class="rail-left mono-label" aria-hidden="true">
+    <span>PROYECTO SOLAR</span>
+    <span class="rail-line"></span>
+    <span>ARCHIVO ABIERTO</span>
+  </aside>
+
+  <aside class="rail-right" aria-label="Indicador de canales">
+    <button type="button" class="rail-tick is-active" data-view-target="senal" aria-label="Canal 01: Señal YouTube">
+      <span class="mono-label">01</span>
+      <span class="tick-bar"></span>
+    </button>
+    <button type="button" class="rail-tick" data-view-target="articulos" aria-label="Canal 02: Artículos Medium">
+      <span class="mono-label">02</span>
+      <span class="tick-bar"></span>
+    </button>
+    <button type="button" class="rail-tick" data-view-target="casos" aria-label="Canal 03: Casos y Mapa UAP">
+      <span class="mono-label">03</span>
+      <span class="tick-bar"></span>
+    </button>
+    <button type="button" class="rail-tick" data-view-target="solarapp" aria-label="Canal 04: SolarAPP">
+      <span class="mono-label">04</span>
+      <span class="tick-bar"></span>
+    </button>
+    <button type="button" class="rail-tick" data-view-target="archivo" aria-label="Canal 05: Archivo y Comunidad">
+      <span class="mono-label">05</span>
+      <span class="tick-bar"></span>
+    </button>
+  </aside>
+
+  <!-- Escenario principal de vistas (cambio fluido sin scroll interminable) -->
+  <main id="stage" class="stage">
+    <!-- ====================================================================
+         VISTA 01: SEÑAL (Portada + YouTube @TheSolarP en vivo)
+         ==================================================================== -->
+    <section class="view is-active" id="view-senal" data-view="senal" aria-labelledby="heading-senal">
+      <div class="hero-monolith">
+        <div class="emblem-stage">
+          <img
+            src="img/Nave.svg"
+            alt=""
+            class="emblem-nave"
+            width="537"
+            height="232"
+            fetchpriority="high"
+            aria-hidden="true"
+          >
+          <img
+            src="img/Logo.svg"
+            alt="SOLAR PROJECT ///"
+            class="emblem-logo"
+            width="213"
+            height="122"
+            fetchpriority="high"
+          >
+        </div>
+
+        <p class="hero-whisper">
+          Observaciones, archivos desclasificados y crónicas del cielo.
+        </p>
+      </div>
+
+      <!-- Monitor de transmisión YouTube (@TheSolarP) -->
+      <div class="transmission-frame">
+        <div class="frame-bar">
+          <div class="frame-bar-left">
+            <span class="mono-label accent-cyan">01 // SEÑAL YOUTUBE</span>
+            <h1 id="heading-senal" class="sr-only">Proyecto Solar — Videos de @TheSolarP</h1>
+            <span class="mono-label status-readout" id="youtube-status">Rastreando @TheSolarP…</span>
+          </div>
+          <div class="frame-bar-right">
+            <button type="button" class="text-cmd" id="refresh-youtube">Sincronizar</button>
+            <a href="https://www.youtube.com/@TheSolarP" target="_blank" rel="noopener noreferrer" class="text-cmd accent-yellow">
+              @TheSolarP ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Contenedor dinámico: último video destacado o monitor en espera -->
+        <div id="youtube-featured" class="cinema-stage" aria-live="polite"></div>
+
+        <!-- Tira de videos anteriores (aparece cuando hay más de 1 video) -->
+        <div id="youtube-strip" class="filmstrip" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VISTA 02: ARTÍCULOS (Medium @proyectosolar en vivo)
+         ==================================================================== -->
+    <section class="view" id="view-articulos" data-view="articulos" aria-labelledby="heading-articulos" hidden>
+      <div class="editorial-header">
+        <div class="editorial-title-block">
+          <span class="mono-label accent-cyan">02 // EXPEDIENTES ESCRITOS</span>
+          <h2 id="heading-articulos" class="editorial-display">Artículos</h2>
+          <p class="editorial-sub">
+            Ensayos, bitácoras y hallazgos publicados directamente en
+            <a href="https://medium.com/@proyectosolar" target="_blank" rel="noopener noreferrer" class="inline-link">medium.com/@proyectosolar</a>.
+          </p>
+        </div>
+        <div class="editorial-controls">
+          <span class="mono-label status-readout" id="medium-status">Consultando RSS…</span>
+          <div class="control-row">
+            <button type="button" class="text-cmd" id="refresh-medium">Actualizar</button>
+            <a href="https://medium.com/@proyectosolar" target="_blank" rel="noopener noreferrer" class="text-cmd accent-yellow">
+              Abrir Medium ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Índice editorial tipo archivo suizo -->
+      <div id="medium-list" class="dossier-index" aria-live="polite"></div>
+    </section>
+
+    <!-- ====================================================================
+         VISTA 03: CASOS (Mapa UAP, Reporte rápido 5 preguntas, Fotos y Votación)
+         ==================================================================== -->
+    <section class="view" id="view-casos" data-view="casos" aria-labelledby="heading-casos" hidden>
+      <div class="editorial-header">
+        <div class="editorial-title-block">
+          <span class="mono-label accent-cyan">03 // BITÁCORA CIUDADANA UAP</span>
+          <h2 id="heading-casos" class="editorial-display">Casos &amp; Hipótesis</h2>
+          <p class="editorial-sub">
+            Explora avistamientos en el mapa, vota tu hipótesis por cada caso o registra un nuevo reporte.
+          </p>
+        </div>
+        <div class="editorial-controls">
+          <div class="subtab-bar" role="tablist" aria-label="Modo de bitácora">
+            <button type="button" class="subtab-btn is-active" role="tab" aria-selected="true" id="tab-explore-cases" data-cases-tab="explore">
+              Mapa &amp; Votación (<span id="cases-count">0</span>)
+            </button>
+            <button type="button" class="subtab-btn" role="tab" aria-selected="false" id="tab-report-case" data-cases-tab="report">
+              + Reportar caso
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VISTA A: Mapa + Lista de casos + Votación de Hipótesis -->
+      <div id="cases-panel-explore" class="cases-panel">
+        <div class="cases-layout">
+          <div class="map-column">
+            <div class="panel-bar">
+              <span class="mono-label accent-cyan">RADAR GEOGRÁFICO</span>
+              <span class="mono-label" id="map-active-coords">SELECCIONA UN MARCADOR</span>
+            </div>
+            <div id="cases-map" class="cases-map" aria-label="Mapa interactivo de casos reportados"></div>
+          </div>
+
+          <div class="cases-feed-column">
+            <div class="panel-bar">
+              <span class="mono-label">EXPEDIENTES ACTIVOS</span>
+              <button type="button" class="text-cmd accent-yellow" data-cases-tab="report">+ Nuevo reporte</button>
+            </div>
+            <div id="cases-list" class="cases-list" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VISTA B: Reporta un caso (5 preguntas + Mapa + Foto) -->
+      <div id="cases-panel-report" class="cases-panel" hidden>
+        <form id="case-report-form" class="report-grid" novalidate>
+          <!-- Columna 1: 5 Preguntas rápidas -->
+          <div class="report-col">
+            <div class="panel-bar">
+              <span class="mono-label accent-cyan">PASO 01 // 5 PREGUNTAS RÁPIDAS</span>
+              <span class="mono-label" id="diagnostic-preview">SIN CLASIFICAR</span>
+            </div>
+
+            <div class="report-col-body">
+              <div class="q-block">
+                <label class="q-label">01. ¿Qué forma o fenómeno observaste?</label>
+                <div class="choice-grid" data-field="shape">
+                  <button type="button" class="choice-btn" data-value="Esfera luminosa">Esfera luminosa</button>
+                  <button type="button" class="choice-btn" data-value="Disco / Platillo">Disco / Platillo</button>
+                  <button type="button" class="choice-btn" data-value="Triángulo">Triángulo</button>
+                  <button type="button" class="choice-btn" data-value="Formación de luces">Formación de luces</button>
+                  <button type="button" class="choice-btn" data-value="Objeto metálico">Objeto metálico</button>
+                  <button type="button" class="choice-btn" data-value="Anomalía sin forma">Anomalía sin forma</button>
+                </div>
+              </div>
+
+              <div class="q-block">
+                <label class="q-label">02. ¿Cómo se comportó o movió?</label>
+                <div class="choice-grid" data-field="motion">
+                  <button type="button" class="choice-btn" data-value="Estático / flotando">Estático / flotando</button>
+                  <button type="button" class="choice-btn" data-value="Giros bruscos o aceleración">Giros bruscos / aceleración</button>
+                  <button type="button" class="choice-btn" data-value="Desapareció de golpe">Desapareció de golpe</button>
+                  <button type="button" class="choice-btn" data-value="Trayectoria recta constante">Trayectoria recta</button>
+                </div>
+              </div>
+
+              <div class="q-block">
+                <label class="q-label">03. ¿Emitía algún sonido?</label>
+                <div class="choice-grid" data-field="sound">
+                  <button type="button" class="choice-btn" data-value="Silencio total">Silencio total</button>
+                  <button type="button" class="choice-btn" data-value="Zumbido grave">Zumbido grave</button>
+                  <button type="button" class="choice-btn" data-value="Motor / hélice">Motor / hélice</button>
+                  <button type="button" class="choice-btn" data-value="No determinable">No determinable</button>
+                </div>
+              </div>
+
+              <div class="q-block">
+                <label class="q-label">04. ¿En qué momento del día ocurrió?</label>
+                <div class="choice-grid" data-field="timeOfDay">
+                  <button type="button" class="choice-btn" data-value="Noche despejada">Noche despejada</button>
+                  <button type="button" class="choice-btn" data-value="Atardecer / Amanecer">Atardecer / Amanecer</button>
+                  <button type="button" class="choice-btn" data-value="Pleno día">Pleno día</button>
+                  <button type="button" class="choice-btn" data-value="Noche nublada">Noche nublada</button>
+                </div>
+              </div>
+
+              <div class="q-block">
+                <label class="q-label">05. ¿Cuánto duró el avistamiento?</label>
+                <div class="choice-grid" data-field="duration">
+                  <button type="button" class="choice-btn" data-value="Menos de 10 seg">Menos de 10 seg</button>
+                  <button type="button" class="choice-btn" data-value="10 seg – 2 min">10 seg – 2 min</button>
+                  <button type="button" class="choice-btn" data-value="Más de 2 min">Más de 2 min</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna 2: Ubicación en mapa + Evidencia fotográfica + Relato -->
+          <div class="report-col">
+            <div class="panel-bar">
+              <span class="mono-label accent-cyan">PASO 02 // UBICACIÓN Y EVIDENCIA</span>
+              <button type="button" class="text-cmd" id="btn-geolocate">Usar mi ubicación ◎</button>
+            </div>
+
+            <div class="report-col-body">
+              <div class="q-block">
+                <label class="q-label">Haz clic en el mapa para fijar el punto del avistamiento</label>
+                <div id="picker-map" class="picker-map" aria-label="Mapa selector de ubicación"></div>
+                <div class="coords-strip mono-label">
+                  <span id="picker-coords-text">SIN COORDENADAS — HAZ CLIC EN EL MAPA</span>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="case-location" class="mono-label">LUGAR / CIUDAD *</label>
+                  <input type="text" id="case-location" class="arch-input" placeholder="Ej: Villa de Leyva, Boyacá" required maxlength="80">
+                </div>
+                <div class="field-group">
+                  <label for="case-date" class="mono-label">FECHA DEL AVISTAMIENTO</label>
+                  <input type="date" id="case-date" class="arch-input">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="case-title" class="mono-label">TÍTULO BREVE DEL CASO *</label>
+                <input type="text" id="case-title" class="arch-input" placeholder="Ej: Esfera silenciosa sobre el páramo" required maxlength="90">
+              </div>
+
+              <div class="field-group">
+                <label for="case-notes" class="mono-label">RELATO BREVE *</label>
+                <textarea id="case-notes" class="arch-textarea" rows="3" placeholder="Describe lo que viste, dirección aproximada y cualquier detalle relevante…" required maxlength="500"></textarea>
+              </div>
+
+              <div class="field-group">
+                <label for="case-photo" class="mono-label">EVIDENCIA FOTOGRÁFICA (OPCIONAL)</label>
+                <div class="photo-drop" id="photo-drop">
+                  <input type="file" id="case-photo" accept="image/*" class="sr-only">
+                  <label for="case-photo" class="photo-trigger">
+                    <span class="mono-label accent-cyan">+ SUBIR FOTO</span>
+                    <span class="photo-hint">JPG, PNG o WEBP</span>
+                  </label>
+                  <div id="photo-preview-wrap" class="photo-preview-wrap" hidden>
+                    <img id="photo-preview-img" alt="Vista previa de evidencia">
+                    <button type="button" class="text-cmd" id="photo-remove">Quitar</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="report-submit-bar">
+                <p class="form-feedback mono-label" id="report-feedback" role="status" aria-live="polite"></p>
+                <button type="submit" class="submit-primary">Registrar caso en el mapa →</button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VISTA 04: SOLARAPP (Próximamente: PS Contact Tool)
+         ==================================================================== -->
+    <section class="view" id="view-solarapp" data-view="solarapp" aria-labelledby="heading-solarapp" hidden>
+      <div class="editorial-header">
+        <div class="editorial-title-block">
+          <span class="mono-label accent-cyan">04 // HERRAMIENTA EXPERIMENTAL</span>
+          <h2 id="heading-solarapp" class="editorial-display">SolarAPP</h2>
+          <p class="editorial-sub">
+            Módulo interactivo en desarrollo. Próximamente integraremos aquí <strong>PS Contact Tool</strong>.
+          </p>
+        </div>
+        <div class="editorial-controls">
+          <span class="mono-label accent-yellow">ESTADO · PRÓXIMAMENTE</span>
+          <div class="control-row">
+            <button type="button" class="text-cmd" data-view-target="archivo" data-focus-block="newsletter-block">
+              Recibir aviso de lanzamiento →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="solarapp-shell">
+        <div class="solarapp-console">
+          <span class="crosshair tl" aria-hidden="true"></span>
+          <span class="crosshair tr" aria-hidden="true"></span>
+          <span class="crosshair bl" aria-hidden="true"></span>
+          <span class="crosshair br" aria-hidden="true"></span>
+
+          <div class="console-core">
+            <img src="img/Nave.svg" alt="" class="console-nave" width="320" height="138" aria-hidden="true">
+            <span class="mono-label accent-cyan">MÓDULO RESERVADO // PS CONTACT TOOL</span>
+            <h3 class="standby-heading">Interfaz de contacto en preparación</h3>
+            <p class="standby-desc">
+              Este espacio alojará <strong>PS Contact Tool</strong>, nuestra aplicación experimental diseñada para la comunidad de Proyecto Solar. Cuando esté lista, podrás acceder directamente desde aquí sin salir de <code>www.proyectosolar.com.co</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="solarapp-specs">
+          <div class="spec-item">
+            <span class="mono-label">PROYECTO</span>
+            <strong>PS Contact Tool</strong>
+          </div>
+          <div class="spec-item">
+            <span class="mono-label">FASE ACTUAL</span>
+            <strong class="accent-yellow">Desarrollo interno</strong>
+          </div>
+          <div class="spec-item">
+            <span class="mono-label">ACCESO</span>
+            <strong>Integración directa en SolarAPP</strong>
+          </div>
+          <div class="spec-item spec-action">
+            <span class="mono-label">ACTUALIZACIONES</span>
+            <button type="button" class="text-cmd accent-cyan" data-view-target="archivo" data-focus-block="newsletter-block">
+              Avísame cuando se active ↗
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VISTA 05: ARCHIVO (Sobre nosotros, Newsletter, Aportes)
+         ==================================================================== -->
+    <section class="view" id="view-archivo" data-view="archivo" aria-labelledby="heading-archivo" hidden>
+      <div class="editorial-header">
+        <div class="editorial-title-block">
+          <span class="mono-label accent-cyan">05 // DOSSIER &amp; COMUNIDAD</span>
+          <h2 id="heading-archivo" class="editorial-display">Sobre Proyecto Solar</h2>
+        </div>
+      </div>
+
+      <div class="archive-spread">
+        <!-- Columna izquierda: Manifiesto + Sello -->
+        <div class="archive-col-main">
+          <div class="seal-row">
+            <img src="img/proyectosolar.png" alt="Sello oficial Proyecto Solar" class="archive-seal" width="112" height="112" loading="lazy">
+            <div class="mono-label seal-meta">
+              <div>DOMINIO: WWW.PROYECTOSOLAR.COM.CO</div>
+              <div>SEÑAL: YOUTUBE / @THESOLARP</div>
+              <div>ARCHIVO: MEDIUM / @PROYECTOSOLAR</div>
+            </div>
+          </div>
+
+          <p class="manifesto-lead">
+            Investigamos lo que permanece fuera del registro oficial: avistamientos históricos, documentos desclasificados y preguntas abiertas sobre lo que surca el cielo.
+          </p>
+          <p class="manifesto-body">
+            Cada entrega se publica en video a través de
+            <a href="https://www.youtube.com/@TheSolarP" target="_blank" rel="noopener noreferrer" class="inline-link">@TheSolarP</a>
+            y se documenta en profundidad mediante nuestros artículos en
+            <a href="https://medium.com/@proyectosolar" target="_blank" rel="noopener noreferrer" class="inline-link">Medium</a>.
+          </p>
+        </div>
+
+        <!-- Columna derecha: Newsletter + Aportes -->
+        <div class="archive-col-side">
+          <div class="archive-block" id="newsletter-block">
+            <span class="mono-label accent-cyan">BOLETÍN // ALERTAS</span>
+            <h3 class="block-heading">Newsletter</h3>
+            <p class="block-copy">
+              Recibe un aviso silencioso cuando aparezca un nuevo video o expediente.
+            </p>
+            <form class="line-form" id="newsletter-form" novalidate>
+              <label for="newsletter-email" class="sr-only">Correo electrónico</label>
+              <input
+                type="email"
+                id="newsletter-email"
+                name="email"
+                placeholder="tu@correo.com"
+                autocomplete="email"
+                required
+              >
+              <button type="submit" class="line-submit" aria-label="Suscribirme al boletín">→</button>
+            </form>
+            <p class="form-feedback mono-label" id="newsletter-feedback" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="archive-block" id="aportes-block">
+            <span class="mono-label accent-cyan">SOSTENIBILIDAD // APOYO</span>
+            <h3 class="block-heading">Aportes</h3>
+            <p class="block-copy">
+              Este proyecto es independiente. Tu apoyo permite sostener nuevas investigaciones y producción audiovisual.
+            </p>
+            <div class="link-stack" id="support-links">
+              <a href="https://www.youtube.com/@TheSolarP" target="_blank" rel="noopener noreferrer" class="stack-link">
+                <span>Suscribirse en YouTube</span>
+                <span class="mono-label">@TheSolarP ↗</span>
+              </a>
+              <a href="https://medium.com/@proyectosolar" target="_blank" rel="noopener noreferrer" class="stack-link">
+                <span>Seguir en Medium</span>
+                <span class="mono-label">@proyectosolar ↗</span>
+              </a>
+              <a href="https://www.instagram.com/proyectosolar" id="archive-instagram" target="_blank" rel="noopener noreferrer" class="stack-link">
+                <span>Instagram</span>
+                <span class="mono-label">Comunidad ↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dock espacial inferior (navegación principal por canales) -->
+  <nav class="spatial-dock" aria-label="Selector de canales">
+    <button type="button" class="dock-item is-active" data-view-target="senal" aria-current="page">
+      <span class="dock-num">01</span>
+      <span class="dock-name">Señal</span>
+    </button>
+    <button type="button" class="dock-item" data-view-target="articulos">
+      <span class="dock-num">02</span>
+      <span class="dock-name">Artículos</span>
+    </button>
+    <button type="button" class="dock-item" data-view-target="casos">
+      <span class="dock-num">03</span>
+      <span class="dock-name">Casos</span>
+    </button>
+    <button type="button" class="dock-item" data-view-target="solarapp">
+      <span class="dock-num">04</span>
+      <span class="dock-name">SolarAPP</span>
+    </button>
+    <button type="button" class="dock-item" data-view-target="archivo">
+      <span class="dock-num">05</span>
+      <span class="dock-name">Archivo</span>
+    </button>
+    <span class="dock-divider" aria-hidden="true"></span>
+    <a href="https://www.youtube.com/@TheSolarP" target="_blank" rel="noopener noreferrer" class="dock-ext" aria-label="Abrir canal de YouTube">
+      YT ↗
+    </a>
+    <a href="https://medium.com/@proyectosolar" target="_blank" rel="noopener noreferrer" class="dock-ext" aria-label="Abrir perfil de Medium">
+      MD ↗
+    </a>
+  </nav>
+
+  <!-- Overlay de Índice a pantalla completa (acceso rápido / teclado '/') -->
+  <div class="index-overlay" id="index-overlay" hidden role="dialog" aria-modal="true" aria-label="Índice de navegación">
+    <div class="overlay-top">
+      <span class="mono-label accent-cyan">ÍNDICE // PROYECTO SOLAR</span>
+      <button type="button" class="text-cmd" id="index-close">Cerrar [ESC]</button>
+    </div>
+
+    <div class="overlay-grid">
+      <ul class="overlay-nav">
+        <li>
+          <button type="button" class="overlay-link" data-view-target="senal">
+            <span class="mono-label">01</span>
+            <span class="overlay-label">YouTube / Señal</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="overlay-link" data-view-target="articulos">
+            <span class="mono-label">02</span>
+            <span class="overlay-label">Artículos</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="overlay-link" data-view-target="casos">
+            <span class="mono-label">03</span>
+            <span class="overlay-label">Casos &amp; Mapa UAP</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="overlay-link" data-view-target="solarapp">
+            <span class="mono-label">04</span>
+            <span class="overlay-label">SolarAPP</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="overlay-link" data-view-target="archivo">
+            <span class="mono-label">05</span>
+            <span class="overlay-label">Sobre nosotros</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="overlay-link" data-view-target="archivo" data-focus-block="newsletter-block">
+            <span class="mono-label">06</span>
+            <span class="overlay-label">Newsletter</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="overlay-link" data-view-target="archivo" data-focus-block="aportes-block">
+            <span class="mono-label">07</span>
+            <span class="overlay-label">Aportes</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="overlay-aside">
+        <img src="img/Nave.svg" alt="" class="overlay-nave" aria-hidden="true">
+        <div class="overlay-links-ext">
+          <span class="mono-label">ENLACES EXTERNOS</span>
+          <a href="https://www.youtube.com/@TheSolarP" target="_blank" rel="noopener noreferrer">YouTube — @TheSolarP ↗</a>
+          <a href="https://medium.com/@proyectosolar" target="_blank" rel="noopener noreferrer">Medium — @proyectosolar ↗</a>
+          <a href="https://www.instagram.com/proyectosolar" id="overlay-instagram" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        </div>
+        <p class="mono-label overlay-hint">ATAJOS: [1]–[5] · [←] [→] · [/] ÍNDICE</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal nativo de cine para reproducir videos de YouTube -->
+  <dialog id="video-dialog" class="video-dialog" aria-labelledby="dialog-video-title">
+    <div class="dialog-bar">
+      <h2 id="dialog-video-title" class="dialog-title">Transmisión</h2>
+      <div class="dialog-actions">
+        <a href="#" id="dialog-youtube-link" target="_blank" rel="noopener noreferrer" class="text-cmd accent-yellow">
+          YouTube ↗
+        </a>
+        <button type="button" class="text-cmd" id="dialog-close">Cerrar [ESC]</button>
+      </div>
+    </div>
+    <div class="dialog-player" id="dialog-player-wrap"></div>
+  </dialog>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/feeds.js" defer></script>
+  <script src="js/cases.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
