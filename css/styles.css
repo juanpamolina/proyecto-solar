@@ -1353,18 +1353,21 @@ a {
     radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.08) 0%, transparent 65%);
 }
 
-.console-core {
-  max-width: 62ch;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
+.suite-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: center;
-  text-align: center;
-  gap: 0.85rem;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.console-core.suite-copy {
+  margin: 0;
+  align-items: flex-start;
+  text-align: left;
 }
 
 .console-nave {
-  width: clamp(180px, 24vw, 270px);
+  width: clamp(160px, 20vw, 220px);
   opacity: 0.85;
   filter: brightness(1.4) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.85));
   margin-bottom: 0.4rem;
@@ -1374,6 +1377,166 @@ a {
   font-family: var(--font-mono);
   font-size: 0.88em;
   color: var(--ink-paper);
+}
+
+/* Google Play Store badge + Próximamente */
+.playstore-wrap {
+  margin-top: 0.85rem;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.playstore-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1.15rem;
+  border: 1px solid var(--rule-strong);
+  background: rgba(5, 6, 7, 0.86);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+}
+
+.playstore-icon {
+  flex-shrink: 0;
+}
+
+.playstore-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.playstore-small {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+}
+
+.playstore-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink-paper);
+  letter-spacing: -0.01em;
+}
+
+.playstore-soon {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+}
+
+/* Mockup 3D de celular con perspectiva */
+.phone-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  perspective: 1200px;
+  padding: 1rem 0;
+}
+
+.phone-glow {
+  position: absolute;
+  width: 260px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 230, 118, 0.18) 0%, rgba(56, 189, 248, 0.08) 45%, transparent 72%);
+  filter: blur(26px);
+  pointer-events: none;
+}
+
+.phone-device {
+  position: relative;
+  width: clamp(210px, 24vw, 265px);
+  padding: 10px;
+  border-radius: 36px;
+  background: linear-gradient(145deg, #2d3138 0%, #121418 45%, #23272e 100%);
+  box-shadow:
+    -18px 26px 55px rgba(0, 0, 0, 0.85),
+    -4px 6px 14px rgba(0, 0, 0, 0.7),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.8);
+  transform-style: preserve-3d;
+  transform: rotateY(-20deg) rotateX(7deg) rotateZ(2deg);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.phone-stage:hover .phone-device {
+  transform: rotateY(-10deg) rotateX(3deg) rotateZ(0.5deg) translateY(-4px);
+}
+
+.phone-btn-vol-up,
+.phone-btn-vol-down,
+.phone-btn-power {
+  position: absolute;
+  background: #2c313a;
+  border-radius: 2px;
+}
+
+.phone-btn-vol-up {
+  left: -3px;
+  top: 86px;
+  width: 3px;
+  height: 30px;
+}
+
+.phone-btn-vol-down {
+  left: -3px;
+  top: 126px;
+  width: 3px;
+  height: 30px;
+}
+
+.phone-btn-power {
+  right: -3px;
+  top: 104px;
+  width: 3px;
+  height: 44px;
+}
+
+.phone-bezel {
+  position: relative;
+  border-radius: 27px;
+  background: #040506;
+  padding: 5px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.phone-island {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 16px;
+  border-radius: 999px;
+  background: #020304;
+  z-index: 3;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.phone-screen {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #050607;
+}
+
+.phone-screen img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.phone-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 32%, transparent 55%);
+  pointer-events: none;
+  z-index: 2;
 }
 
 .solarapp-specs {
@@ -1818,10 +1981,20 @@ a {
   .archive-spread,
   .overlay-grid,
   .solarapp-specs,
+  .suite-showcase,
   .cases-layout,
   .report-grid,
   .field-row {
     grid-template-columns: 1fr;
+  }
+
+  .console-core.suite-copy {
+    align-items: center;
+    text-align: center;
+  }
+
+  .phone-device {
+    transform: rotateY(-12deg) rotateX(5deg) rotateZ(1deg);
   }
 
   .map-column,

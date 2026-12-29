@@ -473,41 +473,23 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Newsletter
+     6. Copiar usuario Polkadot (elmago.01)
      ------------------------------------------------------------------------ */
-  function initNewsletter() {
-    const form = document.getElementById('newsletter-form');
-    const input = document.getElementById('newsletter-email');
-    const feedback = document.getElementById('newsletter-feedback');
-    if (!form || !input || !feedback) return;
+  function initPolkadotCopy() {
+    const btn = document.getElementById('polkadot-copy');
+    const label = document.getElementById('polkadot-label');
+    if (!btn || !label) return;
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = input.value.trim();
-
-      if (!email || !input.checkValidity()) {
-        feedback.textContent = 'INGRESA UN CORREO VÁLIDO.';
-        input.focus();
-        return;
-      }
-
-      if (cfg.newsletter?.endpoint) {
-        feedback.textContent = 'TRANSMITIENDO…';
-        try {
-          const res = await fetch(cfg.newsletter.endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ email }),
-          });
-          if (!res.ok) throw new Error();
-          feedback.textContent = 'REGISTRO CONFIRMADO.';
-          form.reset();
-        } catch {
-          feedback.textContent = 'ERROR DE ENVÍO. INTENTA MÁS TARDE.';
-        }
-      } else {
-        feedback.textContent = 'LISTO — CONECTA TU ENDPOINT EN JS/CONFIG.JS.';
-        form.reset();
+    btn.addEventListener('click', async () => {
+      const handle = btn.dataset.copy || 'elmago.01';
+      try {
+        await navigator.clipboard.writeText(handle);
+        label.textContent = 'COPIADO: elmago.01 ✓';
+        setTimeout(() => {
+          label.textContent = handle;
+        }, 2200);
+      } catch {
+        label.textContent = handle;
       }
     });
   }
@@ -515,7 +497,7 @@
   function init() {
     initSpotlight();
     initNavigation();
-    initNewsletter();
+    initPolkadotCopy();
 
     document.getElementById('refresh-youtube')?.addEventListener('click', renderYouTube);
     document.getElementById('refresh-medium')?.addEventListener('click', renderMedium);

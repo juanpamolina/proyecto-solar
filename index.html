@@ -78,7 +78,7 @@
       <span class="mono-label">03</span>
       <span class="tick-bar"></span>
     </button>
-    <button type="button" class="rail-tick" data-view-target="solarapp" aria-label="Canal 04: SolarAPP">
+    <button type="button" class="rail-tick" data-view-target="solarapp" aria-label="Canal 04: PS Suite">
       <span class="mono-label">04</span>
       <span class="tick-bar"></span>
     </button>
@@ -344,13 +344,13 @@
     </section>
 
     <!-- ====================================================================
-         VISTA 04: SOLARAPP (Próximamente: PS Contact Tool)
+         VISTA 04: PS SUITE (Próximamente: PS Contact Tool)
          ==================================================================== -->
     <section class="view" id="view-solarapp" data-view="solarapp" aria-labelledby="heading-solarapp" hidden>
       <div class="editorial-header">
         <div class="editorial-title-block">
           <span class="mono-label accent-cyan">04 // HERRAMIENTA EXPERIMENTAL</span>
-          <h2 id="heading-solarapp" class="editorial-display">SolarAPP</h2>
+          <h2 id="heading-solarapp" class="editorial-display">PS Suite</h2>
           <p class="editorial-sub">
             Módulo interactivo en desarrollo. Próximamente integraremos aquí <strong>PS Contact Tool</strong>.
           </p>
@@ -358,8 +358,8 @@
         <div class="editorial-controls">
           <span class="mono-label accent-yellow">ESTADO · PRÓXIMAMENTE</span>
           <div class="control-row">
-            <button type="button" class="text-cmd" data-view-target="archivo" data-focus-block="newsletter-block">
-              Recibir aviso de lanzamiento →
+            <button type="button" class="text-cmd" data-view-target="archivo" data-focus-block="chat-block">
+              Únete al chat PS - AIICU →
             </button>
           </div>
         </div>
@@ -372,13 +372,53 @@
           <span class="crosshair bl" aria-hidden="true"></span>
           <span class="crosshair br" aria-hidden="true"></span>
 
-          <div class="console-core">
-            <img src="img/Nave.svg" alt="" class="console-nave" width="320" height="138" aria-hidden="true">
-            <span class="mono-label accent-cyan">MÓDULO RESERVADO // PS CONTACT TOOL</span>
-            <h3 class="standby-heading">Interfaz de contacto en preparación</h3>
-            <p class="standby-desc">
-              Este espacio alojará <strong>PS Contact Tool</strong>, nuestra aplicación experimental diseñada para la comunidad de Proyecto Solar. Cuando esté lista, podrás acceder directamente desde aquí sin salir de <code>www.proyectosolar.com.co</code>.
-            </p>
+          <div class="suite-showcase">
+            <div class="console-core suite-copy">
+              <img src="img/Nave.svg" alt="" class="console-nave" width="320" height="138" aria-hidden="true">
+              <span class="mono-label accent-cyan">MÓDULO RESERVADO // PS CONTACT TOOL</span>
+              <h3 class="standby-heading">Interfaz de contacto en preparación</h3>
+              <p class="standby-desc">
+                Este espacio alojará <strong>PS Contact Tool</strong>, nuestra aplicación experimental diseñada para la comunidad de Proyecto Solar. Cuando esté lista, podrás acceder directamente desde aquí sin salir de <code>www.proyectosolar.com.co</code>.
+              </p>
+
+              <!-- Insignia Google Play Store + Próximamente -->
+              <div class="playstore-wrap">
+                <div class="playstore-badge" aria-label="Google Play Store - Próximamente">
+                  <svg class="playstore-icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+                    <path fill="#00E676" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/>
+                    <path fill="#FFEA00" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1-.1-.1z"/>
+                    <path fill="#FF3D00" d="M16.1 15.5L12.9 12.3 3.6 21.6c.3.4.9.4 1.6 0l10.9-6.1z"/>
+                    <path fill="#00B0FF" d="M16.1 9.3L5.2 3.2c-.7-.4-1.3-.3-1.6 0l9.3 9.3 3.2-3.2z"/>
+                  </svg>
+                  <div class="playstore-text">
+                    <span class="playstore-small">DISPONIBLE EN</span>
+                    <span class="playstore-name">Google Play</span>
+                  </div>
+                </div>
+                <span class="mono-label accent-yellow playstore-soon">Próximamente</span>
+              </div>
+            </div>
+
+            <!-- Mockup 3D de celular con perspectiva -->
+            <div class="phone-stage">
+              <div class="phone-glow" aria-hidden="true"></div>
+              <div class="phone-device">
+                <div class="phone-btn-vol-up" aria-hidden="true"></div>
+                <div class="phone-btn-vol-down" aria-hidden="true"></div>
+                <div class="phone-btn-power" aria-hidden="true"></div>
+                <div class="phone-bezel">
+                  <div class="phone-island" aria-hidden="true"></div>
+                  <div class="phone-screen">
+                    <img
+                      src="img/ps-suite-screen.png"
+                      alt="Vista previa de PS Contact Tool en PS Suite"
+                      loading="lazy"
+                    >
+                    <div class="phone-sheen" aria-hidden="true"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -393,12 +433,12 @@
           </div>
           <div class="spec-item">
             <span class="mono-label">ACCESO</span>
-            <strong>Integración directa en SolarAPP</strong>
+            <strong>Integración directa en PS Suite</strong>
           </div>
           <div class="spec-item spec-action">
             <span class="mono-label">ACTUALIZACIONES</span>
-            <button type="button" class="text-cmd accent-cyan" data-view-target="archivo" data-focus-block="newsletter-block">
-              Avísame cuando se active ↗
+            <button type="button" class="text-cmd accent-cyan" data-view-target="archivo" data-focus-block="chat-block">
+              Chat social PS - AIICU ↗
             </button>
           </div>
         </div>
@@ -439,27 +479,25 @@
           </p>
         </div>
 
-        <!-- Columna derecha: Newsletter + Aportes -->
+        <!-- Columna derecha: Chat Social PS - AIICU + Aportes -->
         <div class="archive-col-side">
-          <div class="archive-block" id="newsletter-block">
-            <span class="mono-label accent-cyan">BOLETÍN // ALERTAS</span>
-            <h3 class="block-heading">Newsletter</h3>
+          <div class="archive-block" id="chat-block">
+            <span class="mono-label accent-cyan">COMUNIDAD // WHATSAPP</span>
+            <h3 class="block-heading">Ingresa a nuestro chat social de PS - AIICU</h3>
             <p class="block-copy">
-              Recibe un aviso silencioso cuando aparezca un nuevo video o expediente.
+              Conecta directamente con la comunidad de Proyecto Solar y AIICU para compartir investigaciones, avistamientos y novedades.
             </p>
-            <form class="line-form" id="newsletter-form" novalidate>
-              <label for="newsletter-email" class="sr-only">Correo electrónico</label>
-              <input
-                type="email"
-                id="newsletter-email"
-                name="email"
-                placeholder="tu@correo.com"
-                autocomplete="email"
-                required
+            <div class="link-stack">
+              <a
+                href="https://chat.whatsapp.com/EkOpvBMOnDb43AVW09CNbT?mode=gi_t"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="stack-link"
               >
-              <button type="submit" class="line-submit" aria-label="Suscribirme al boletín">→</button>
-            </form>
-            <p class="form-feedback mono-label" id="newsletter-feedback" role="status" aria-live="polite"></p>
+                <span>Unirme al grupo de WhatsApp</span>
+                <span class="mono-label accent-yellow">ENTRAR ↗</span>
+              </a>
+            </div>
           </div>
 
           <div class="archive-block" id="aportes-block">
@@ -477,6 +515,10 @@
                 <span>Seguir en Medium</span>
                 <span class="mono-label">@proyectosolar ↗</span>
               </a>
+              <button type="button" class="stack-link" id="polkadot-copy" data-copy="elmago.01" aria-label="Copiar usuario de Polkadot elmago.01">
+                <span>Seguir en Polkadot</span>
+                <span class="mono-label accent-yellow" id="polkadot-label">elmago.01</span>
+              </button>
             </div>
           </div>
         </div>
@@ -500,7 +542,7 @@
     </button>
     <button type="button" class="dock-item" data-view-target="solarapp">
       <span class="dock-num">04</span>
-      <span class="dock-name">SolarAPP</span>
+      <span class="dock-name">PS Suite</span>
     </button>
     <button type="button" class="dock-item" data-view-target="archivo">
       <span class="dock-num">05</span>
@@ -545,7 +587,7 @@
         <li>
           <button type="button" class="overlay-link" data-view-target="solarapp">
             <span class="mono-label">04</span>
-            <span class="overlay-label">SolarAPP</span>
+            <span class="overlay-label">PS Suite</span>
           </button>
         </li>
         <li>
@@ -555,9 +597,9 @@
           </button>
         </li>
         <li>
-          <button type="button" class="overlay-link" data-view-target="archivo" data-focus-block="newsletter-block">
+          <button type="button" class="overlay-link" data-view-target="archivo" data-focus-block="chat-block">
             <span class="mono-label">06</span>
-            <span class="overlay-label">Newsletter</span>
+            <span class="overlay-label">Chat PS - AIICU</span>
           </button>
         </li>
         <li>
