@@ -253,17 +253,18 @@
 
     const copy = el('div', 'standby-copy');
     copy.append(
-      el('span', 'mono-label accent-cyan', 'FRECUENCIA ACTIVA // CANAL VINCULADO'),
       el('h2', 'standby-heading', title),
       el('p', 'standby-desc', desc)
     );
 
-    const cta = el('a', 'text-cmd accent-yellow', ctaLabel);
-    cta.href = ctaUrl;
-    cta.target = '_blank';
-    cta.rel = 'noopener noreferrer';
-    cta.style.alignSelf = 'flex-start';
-    copy.appendChild(cta);
+    if (ctaLabel && ctaUrl) {
+      const cta = el('a', 'text-cmd accent-yellow', ctaLabel);
+      cta.href = ctaUrl;
+      cta.target = '_blank';
+      cta.rel = 'noopener noreferrer';
+      cta.style.alignSelf = 'flex-start';
+      copy.appendChild(cta);
+    }
 
     wrap.append(visual, copy);
     return wrap;
@@ -355,9 +356,7 @@
         featured.appendChild(
           buildStandbyMonitor(
             'Esperando la próxima transmisión de @TheSolarP',
-            'El canal oficial de YouTube está enlazado en tiempo real. Cada vez que publiques un video, aparecerá aquí automáticamente con reproductor integrado.',
-            'Abrir canal @TheSolarP ↗',
-            cfg.youtube.channelUrl
+            'El canal oficial de YouTube está enlazado en tiempo real. Cada vez que publiques un video, aparecerá aquí automáticamente con reproductor integrado.'
           )
         );
         return;

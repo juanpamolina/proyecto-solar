@@ -245,7 +245,6 @@
     if (!cases.length) {
       const empty = el('div', 'case-card');
       empty.append(
-        el('span', 'mono-label accent-cyan', 'BITÁCORA ABIERTA // 0 REGISTROS'),
         el('h3', 'standby-heading', 'Aún no hay avistamientos registrados'),
         el(
           'p',
@@ -267,7 +266,7 @@
 
       const head = el('div', 'case-head');
       head.append(
-        el('span', 'mono-label accent-cyan', `${item.id} · ${item.date || 'REC.'}`),
+        el('span', 'mono-label', `${item.id} · ${item.date || 'REC.'}`),
         el('span', `case-badge${item.classification === 'ALTA ANOMALÍA' ? ' is-high' : ''}`, item.classification)
       );
 
